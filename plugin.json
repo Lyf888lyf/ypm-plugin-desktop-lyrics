@@ -1,0 +1,132 @@
+{
+  "id": "macos.desktop-lyrics",
+  "name": "桌面歌词 (macOS)",
+  "version": "1.1.0",
+  "description": "原生 macOS Apple Silicon 任务栏与桌面悬浮歌词，支持逐字卡拉OK、双语翻译、鼠标穿透锁定与顶部菜单栏控制。",
+  "author": "Lyf888lyf",
+  "repository": "https://github.com/Lyf888lyf/ypm-plugin-desktop-lyrics",
+  "icon": "icon.png",
+  "minAppVersion": "3.2.0",
+  "main": "index.js",
+  "permissions": {
+    "player": [
+      "state",
+      "lyrics",
+      "control"
+    ],
+    "process": [
+      "bin/desktop-lyrics"
+    ]
+  },
+  "settings": [
+    {
+      "key": "windowPosition",
+      "label": "显示位置",
+      "type": "select",
+      "default": "menubar_left",
+      "options": [
+        { "value": "menubar_left", "label": "任务栏左上（刘海左侧）" },
+        { "value": "menubar_center", "label": "任务栏中间（顶部居中）" },
+        { "value": "menubar_right", "label": "任务栏右侧（刘海右侧）" },
+        { "value": "floating", "label": "桌面自由悬浮窗" }
+      ],
+      "help": "选择将歌词嵌入顶部任务栏（菜单栏）左上/中间/右侧，或以桌面悬浮窗自由拖动显示。"
+    },
+    {
+      "key": "displayMode",
+      "label": "显示模式",
+      "type": "select",
+      "default": "bilingual",
+      "options": [
+        { "value": "bilingual", "label": "双语（原文 + 翻译）" },
+        { "value": "dual_line", "label": "双行（当前句 + 下一句）" },
+        { "value": "original", "label": "单行（仅原文）" }
+      ],
+      "help": "双语模式在歌曲无翻译时自动回退显示下一句歌词。"
+    },
+    {
+      "key": "karaoke",
+      "label": "逐字卡拉OK高亮",
+      "type": "select",
+      "default": "on",
+      "options": [
+        { "value": "on", "label": "开启（逐字/逐字符平滑扫光）" },
+        { "value": "off", "label": "关闭（整句高亮）" }
+      ],
+      "help": "优先使用逐字时间戳（YRC/QRC/eLRC）精确扫光；普通 LRC 歌词也会自动平滑逐字符推进高亮。"
+    },
+    {
+      "key": "fontSize",
+      "label": "悬浮窗字体大小",
+      "type": "select",
+      "default": "30",
+      "options": [
+        { "value": "22", "label": "小 (22 pt)" },
+        { "value": "26", "label": "较小 (26 pt)" },
+        { "value": "30", "label": "标准 (30 pt)" },
+        { "value": "34", "label": "较大 (34 pt)" },
+        { "value": "40", "label": "大 (40 pt)" },
+        { "value": "46", "label": "超大 (46 pt)" }
+      ],
+      "help": "桌面悬浮窗的主歌词字号；任务栏模式会自动适配菜单栏高度。"
+    },
+    {
+      "key": "colorTheme",
+      "label": "配色主题",
+      "type": "select",
+      "default": "aurora",
+      "options": [
+        { "value": "aurora", "label": "极光青白 (Aurora)" },
+        { "value": "apple", "label": "纯净莹白 (Apple)" },
+        { "value": "amber", "label": "暖阳琥珀 (Amber)" },
+        { "value": "sakura", "label": "樱花粉紫 (Sakura)" },
+        { "value": "emerald", "label": "翡翠碧绿 (Emerald)" }
+      ],
+      "help": "自定义已唱高亮色与未唱色对比，所有主题均经过明暗背景高对比度优化。"
+    },
+    {
+      "key": "backgroundStyle",
+      "label": "背景样式",
+      "type": "select",
+      "default": "hover",
+      "options": [
+        { "value": "hover", "label": "仅鼠标悬停显示毛玻璃" },
+        { "value": "glass", "label": "始终显示轻盈毛玻璃胶囊" },
+        { "value": "none", "label": "始终全透明（仅文字描边与阴影）" }
+      ],
+      "help": "控制歌词窗口的背景显示方式。"
+    },
+    {
+      "key": "showMenuBar",
+      "label": "顶部菜单栏控制图标",
+      "type": "select",
+      "default": "show",
+      "options": [
+        { "value": "show", "label": "显示 ♪ 快捷控制图标" },
+        { "value": "hide", "label": "隐藏菜单栏图标" }
+      ],
+      "help": "在 macOS 顶部菜单栏显示 ♪ 图标，方便快速切换位置、锁定/解锁、显隐与调整偏移。"
+    },
+    {
+      "key": "hideWhenPaused",
+      "label": "暂停时自动隐藏",
+      "type": "boolean",
+      "default": false,
+      "help": "暂停或停止播放时自动隐藏桌面歌词窗口。"
+    },
+    {
+      "key": "clickThrough",
+      "label": "锁定窗口（鼠标穿透）",
+      "type": "boolean",
+      "default": false,
+      "help": "开启后鼠标点击将穿透歌词窗口；可通过顶部菜单栏 ♪ 图标或此处随时解锁。"
+    },
+    {
+      "key": "lyricOffsetMs",
+      "label": "歌词时间偏移 (毫秒)",
+      "type": "text",
+      "default": "0",
+      "help": "正数使歌词提前显示，负数使歌词延后显示（例如 300 或 -200）。"
+    }
+  ]
+}
